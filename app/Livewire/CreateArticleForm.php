@@ -20,7 +20,9 @@ public $category;
 public $article;
 
 public function store(){
-    Article::create([
+$cleanPrice = str_replace('.', '', $this->price);
+$cleanPrice = str_replace(',', '.', $cleanPrice);
+Article::create([
 'title'          => $this->title,
 'description'    => $this->description,
 'price'          => $this->price,
@@ -34,14 +36,14 @@ session()->flash('success', 'Il tuo articolo è stato pubblicato online');
 
 public function save()
 {
-    $this->validate();
-    $this->article = Article::create([
-        'title'       => $this->title,
-        'description' => $this->description,
-        'price'       => $this->price,
-        'category_id' => $this->category_id,
-        'user_id'     => Auth::id
-    ]);
+$this->validate();
+$this->article = Article::create([
+'title'       => $this->title,
+'description' => $this->description,
+'price'       => $this->price,
+'category_id' => $this->category_id,
+'user_id'     => Auth::id
+]);
 }
 
 public function render()

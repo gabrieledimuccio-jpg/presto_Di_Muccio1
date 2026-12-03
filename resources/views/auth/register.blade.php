@@ -2,7 +2,7 @@
     <div class="container-fluid div3-custom">
         <div class="row justify-content-center">
             <div class="col-12 text-center">
-                <h1 class="display-5 pt-4 mb-3">
+                <h1 class="display-5 pt-4 mb-3 font-family">
                     REGISTRATI
                 </h1>
                 @if ($errors->any())

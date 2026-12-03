@@ -1,39 +1,226 @@
-/* NAVBAR */
-.logo{
-    font-family: 'Carattere', sans-serif;
+:root {
+    --presto-indigo: #3A3299;
+    --presto-navy: #141B2D;    
+    --presto-cyan: #00B4D8;
+    --presto-blue: #2563eb;
+    --presto-white: #FFFFFF;
+    --presto-nav-bg: #F3F4FA;
 }
+
+.font-family{
+    font-family:'Montserrat', sans-serif;
+}
+
+/* NAVBAR */
+.presto-navbar {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 74px;
+    padding: 0 28px;
+    background-color: var(--presto-nav-bg);
+    border-bottom: 1px solid rgba(58, 50, 153, 0.14);
+    box-shadow: 0 4px 20px rgba(20, 27, 45, 0.08);
+    z-index: 1000;
+}
+
+.logo-custom {
+    height: 50px;
+    transition: transform 0.25s ease;
+}
+
+.logo-custom:hover {
+    transform: scale(1.06);
+}
+
+.brand-title {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-weight: 900;
+    font-size: 1.75rem; 
+    letter-spacing: 0.12em; 
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--presto-navy);
+    display: inline-flex;
+    align-items: center;
+    transition: opacity 0.2s ease;
+}
+
+.brand-title .letter-p {
+    position: relative;
+    color: var(--presto-indigo);
+    display: inline-block;
+}
+
+.brand-title::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 24px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--presto-cyan), var(--presto-indigo));
+    border-radius: 2px;
+    transition: width 0.3s ease;
+}
+
+.brand-title:hover::after {
+    width: 100%;
+}
+
+/* PULSANTE LOGIN */
+.btn-nav-login {
+    font-family: system-ui, -apple-system, sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--presto-navy);
+    text-decoration: none;
+    padding: 8px 18px;
+    border-radius: 8px;
+    border: 1.5px solid transparent;
+    transition: all 0.25s ease;
+}
+
+.btn-nav-login:hover {
+    color: var(--presto-indigo);
+    background-color: rgba(58, 50, 153, 0.08);
+    border-color: rgba(58, 50, 153, 0.2);
+}
+
+/* PULSANTE REGISTRATI */
+.btn-nav-register {
+    font-family: system-ui, -apple-system, sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--presto-white);
+    text-decoration: none;
+    padding: 9px 22px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, var(--presto-indigo) 0%, var(--presto-blue) 100%);
+    box-shadow: 0 4px 12px rgba(58, 50, 153, 0.28);
+    transition: all 0.25s ease;
+}
+
+.btn-nav-register:hover {
+    color: var(--presto-white);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.4);
+    filter: brightness(1.06);
+}
+
+/* LINK UTENTE LOGGATO */
+.presto-user-link {
+    font-weight: 600;
+    color: var(--presto-navy) !important;
+    padding: 8px 14px;
+    border-radius: 8px;
+    transition: background-color 0.2s ease;
+}
+
+.presto-user-link:hover {
+    background-color: rgba(58, 50, 153, 0.08);
+    color: var(--presto-indigo) !important;
+}
+
+.presto-dropdown {
+    border: 1px solid rgba(58, 50, 153, 0.12);
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(20, 27, 45, 0.12);
+    padding: 8px;
+}
+
+.presto-dropdown .dropdown-item {
+    border-radius: 6px;
+    font-weight: 500;
+    padding: 8px 14px;
+}
+
+.presto-dropdown .dropdown-item:hover {
+    background-color: var(--presto-nav-bg);
+    color: var(--presto-indigo);
+}
+
 /* WELCOME */
 .c-custom{
-    background-image: url(/public/media/agahikhan-QwmlEEsMV9Y-unsplash.jpg);
+    background-image: url(/public/media/growtika-mlpsHpUUCHY-unsplash.jpg);
     background-size: cover;
     background-position: center;
-    height: 100vh;
+    min-height: 150vh;
     width: 100vw;
 }
+.logo-custom{
+    height: 55px;
+}
+.img-custom {
+    height: 650px;       
+    width: auto;         
+    max-width: 100%;    
+    margin-top: -60px;   
+    margin-bottom: -200px;
+}
+
+
+
 .btn-custom {
-    width: 70vh;
-    height: 10vh;
-    background-color: #2563eb !important;
-    color: #ffffff;
-    border: 2px solid #ffffff !important;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6) !important;
-    display: flex !important;
+    position: relative;
+    overflow: hidden;
+    display: inline-flex !important;
     justify-content: center;
     align-items: center;
-    font-family: system-ui, -apple-system, sans-serif;
+    gap: 10px;
+    width: auto;
+    min-width: 260px;
+    max-width: 340px;
+    padding: 12px 28px;
     font-weight: 700;
-    border-radius: 8px;
+    font-size: 1rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
     text-decoration: none !important;
+    color: var(--presto-white) !important;
+    background: linear-gradient(135deg, var(--presto-cyan) 0%, var(--presto-blue) 100%) !important;
+    border: 1.5px solid rgba(255, 255, 255, 0.45) !important;
+    border-radius: 10px;
+    box-shadow: 0 8px 22px rgba(0, 180, 216, 0.35), 
+    0 3px 10px rgba(20, 27, 45, 0.3) !important;
     cursor: pointer;
-    transform: scale(1);
-    transition: transform 0.6s ease, background-color 0.6s ease !important;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), 
+    box-shadow 0.3s ease, 
+    border-color 0.3s ease !important;
+}
+
+.btn-custom::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255, 255, 255, 0.35),
+    transparent
+    );
+    transition: left 0.55s ease;
 }
 
 .btn-custom:hover {
-    background-color: #1d4ed8 !important;
-    color: #ffffff !important;
-    text-decoration: none !important;
-    transform: scale(1.15);
+    transform: translateY(-4px) scale(1.03);
+    border-color: var(--presto-white) !important;
+    box-shadow: 0 16px 36px rgba(0, 180, 216, 0.55), 
+    0 6px 16px rgba(20, 27, 45, 0.45) !important;
+}
+
+.btn-custom:hover::before {
+    left: 130%;
+}
+
+.btn-custom:active {
+    transform: translateY(-1px) scale(0.99);
 }
 
 /* REGISTER */
@@ -41,7 +228,7 @@
     background-image: url(/public/media/akif-waseem-MmPxGnlmVGA-unsplash.jpg);
     background-size: cover;
     background-position: center;
-    height: 130vh;
+    min-height: 100vh;
     width: 100vw;
 }
 
@@ -50,19 +237,90 @@
     background-image: url(/public/media/louis-reed-a-xbE4Tye5c-unsplash.jpg);
     background-size: cover;
     background-position: center;
-    height: 100vh;
+    min-height: 100vh;
     width: 100vw;
 }
+
 /* CREATE */
 .div2-custom{
     background-image: url(/public/media/ikhlas-f8j9du8HWdQ-unsplash.jpg);
     background-size: cover;
     background-position: center;
-    height: 140vh;
+    min-height: 140vh;
     width: 100vw;
 }
 .form-custom{
     padding: 25px;
     border: solid 1px black;
     border-radius: 25px;
+}
+
+/* CARD e CAROUSEL */
+.card-custom {
+    width: 100%;
+    max-width: 260px;
+    border: none;
+    border-radius: 14px;
+    overflow: hidden;
+    background-color: var(--presto-nav-bg);
+    box-shadow: 0 10px 24px rgba(20, 27, 45, 0.35);
+    transition: transform 0.3s ease;
+}
+
+.card-custom:hover {
+    transform: translateY(-4px);
+}
+
+.presto-control-prev,
+.presto-control-next {
+    width: 8%;
+}
+
+.presto-carousel-arrow {
+    background-color: rgba(20, 27, 45, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 50%;
+    padding: 15px;
+    background-size: 55% 55%;
+    transition: background-color 0.25s ease, transform 0.2s ease;
+}
+
+.presto-control-prev:hover .presto-carousel-arrow,
+.presto-control-next:hover .presto-carousel-arrow {
+    background-color: var(--presto-cyan);
+    transform: scale(1.1);
+}
+
+/* INDEX */
+.index-custom{
+    background-image: url(/public/media/sincerely-media-Omtlw80VBAc-unsplash.jpg);
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    min-height: 100vh;
+    width: 100%;
+    padding-bottom: 60px;
+}
+
+@media (max-width: 576px) {
+    .presto-navbar {
+        padding: 0 14px;
+    }
+    .brand-title {
+        font-size: 1.35rem;
+        letter-spacing: 0.08em;
+    }
+    .btn-nav-login {
+        padding: 6px 10px;
+        font-size: 0.85rem;
+    }
+    .btn-nav-register {
+        padding: 7px 12px;
+        font-size: 0.85rem;
+    }
+    .btn-custom {
+        font-size: 0.9rem;
+        padding: 10px 22px;
+        min-width: 220px;
+    }
 }

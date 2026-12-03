@@ -1,45 +1,63 @@
 <!-- Navbar -->
-<nav class="navbar navbar-expand-lg bg-body-tertiary">
-  <!-- Container wrapper -->
+<nav class="navbar navbar-expand-lg presto-navbar">
   <div class="container-fluid">
-    <ul class="navbar-nav me-5 pe-5">
-      <li class="nav-item"><a href="{{ route('homepage') }}" class="nav-link">Home</a>
-      </li>
-    </ul>
-    <span class="logo text-danger ms-3 fs-2">Linda's Blog</span>
-   @auth
-<div class="dropdown me-3">
-  <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-    Ciao, {{ Auth::user()->name }}
-  </a>
-  <ul class="dropdown-menu dropdown-menu-end">
-    <li>
-      <a href="{{ route('create.article') }}" class="dropdown-item">Crea articolo</a>
-    </li>
-    <li>
-      <a href="#" class="dropdown-item"
-      onclick="event.preventDefault(); document.querySelector('#form-logout').submit();">Logout</a>
-    </li>
-  </ul>
-  <form action="{{ route('logout') }}" method="POST" id="form-logout" class="d-none">@csrf</form>
-</div>
-@else
     
-    <!-- Left links -->
+    <div class="d-flex align-items-center gap-3">
+      <a href="{{ route('homepage') }}" class="nav-link p-0">
+        <img src="/media/presto-icon-128x128.png" alt="logo" class="logo-custom">
+      </a>
+      
+      <a href="{{ route('article.index') }}" class="btn-nav-login">Annunci</a>
+      
+      
+      <div class="dropdown">
+        <a href="#" class="btn-nav-login dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+          Categorie
+        </a>
+        <ul class="dropdown-menu presto-dropdown">
+          @foreach ($categories as $category)
+          <li>
+            <a class="dropdown-item" href="{{ route('byCategory', ['category' => $category]) }}">
+              {{ $category->name }}
+            </a>
+          </li>
+          @if (!$loop->last)
+          <li><hr class="dropdown-divider"></li>
+          @endif
+          @endforeach
+        </ul>
+      </div>
+    </div>
     
-    <div class="d-flex align-items-center">
-      
-      <a href="{{ route('login') }}" class="btn btn-link me-2 link-offset-2 link-underline link-underline-opacity-0">Login</a> 
-      
-      <a href="{{ route('register') }}" class="btn btn-primary">Registrati</a> 
-      
-      
+    
+    <a href="{{ route('homepage') }}" class="brand-title font-family">
+      <span class="letter-p">P</span>RESTO
+    </a>
+    
+    
+    @auth
+    <div class="dropdown">
+      <a class="nav-link dropdown-toggle presto-user-link font-family fs-5" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+        Ciao, {{ Auth::user()->name }}
+      </a>
+      <ul class="dropdown-menu dropdown-menu-end presto-dropdown">
+        <li>
+          <a href="{{ route('article.create') }}" class="dropdown-item">Crea articolo</a>
+        </li>
+        <li><hr class="dropdown-divider"></li>
+        <li>
+          <a href="#" class="dropdown-item text-danger"
+          onclick="event.preventDefault(); document.querySelector('#form-logout').submit();">Logout</a>
+        </li>
+      </ul>
+      <form action="{{ route('logout') }}" method="POST" id="form-logout" class="d-none">@csrf</form>
+    </div>
+    @else
+    <div class="d-flex align-items-center gap-2">
+      <a href="{{ route('login') }}" class="btn-nav-login">Login</a> 
+      <a href="{{ route('register') }}" class="btn-nav-register">Registrati</a> 
     </div>
     @endauth
+    
   </div>
-  <!-- Collapsible wrapper -->
-</div>
-<!-- Container wrapper -->
 </nav>
-<!-- Navbar -->
-
