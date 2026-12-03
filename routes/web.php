@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\PublicController;
+use App\Http\Controllers\RevisorController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [PublicController::class, 'homepage'])->name('homepage');
@@ -15,4 +16,5 @@ Route::get('/article/show/{article}', [ArticleController::class, 'show'])->name(
 // ROUTE CATEGORIE
 Route::get('/category/{category}', [ArticleController::class, 'byCategory'])->name('byCategory');
 
-
+// ROUTE INDEX REVISORI
+Route::get('/revisor/index', [RevisorController::class, 'index'])->name('revisor.index');

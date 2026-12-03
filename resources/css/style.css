@@ -302,6 +302,17 @@
     padding-bottom: 60px;
 }
 
+/* INDEX REVISORI */
+.index-custom-2{
+    background-image: url(/public/media/sufyan-45J9DKHpfOU-unsplash.jpg);
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    min-height: 100vh;
+    width: 100%;
+    padding-bottom: 60px;
+}
+
 @media (max-width: 576px) {
     .presto-navbar {
         padding: 0 14px;
