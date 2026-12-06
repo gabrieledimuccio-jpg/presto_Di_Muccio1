@@ -15,6 +15,7 @@
       </div>
       <!--Grid column-->
       
+      
       <!--Grid column-->
       <div class="col-md-5 col-lg-5 col-xl-6 mx-auto mb-md-0 mb-4">
         <h6 class="text-uppercase fw-bold mb-4">Contact</h6>
@@ -34,6 +35,15 @@
         </div>
       </div>
       
+      <hr class="w-75 mx-auto">
+
+      <div class="col-md-5 offset-md-1 mb-3 mt-3 text-center mx-auto">
+        <h6>Lavora con noi</h6>
+        <p>
+          <a href="{{ route('become.revisor') }}" class="text-reset">diventa revisore</a>
+        </p>
+      </div>
+
       <!--Grid column-->
     </div>
     <!--Grid row-->

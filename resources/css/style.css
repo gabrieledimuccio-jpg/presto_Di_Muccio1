@@ -1,29 +1,31 @@
 :root {
-    --presto-indigo: #3A3299;
-    --presto-navy: #141B2D;    
-    --presto-cyan: #00B4D8;
-    --presto-blue: #2563eb;
-    --presto-white: #FFFFFF;
-    --presto-nav-bg: #F3F4FA;
+    --color-indigo: #3A3299;
+    --color-navy: #141B2D;    
+    --color-cyan: #00B4D8;
+    --color-blue: #2563eb;
+    --color-white: #FFFFFF;
+    --color-nav-bg: #F3F4FA;
 }
 
 .font-family{
     font-family:'Montserrat', sans-serif;
 }
 
+
 /* NAVBAR */
-.presto-navbar {
+.navbar-custom {
     position: relative;
     display: flex;
     justify-content: space-between;
     align-items: center;
     height: 74px;
     padding: 0 28px;
-    background-color: var(--presto-nav-bg);
+    background-color: var(--color-nav-bg);
     border-bottom: 1px solid rgba(58, 50, 153, 0.14);
     box-shadow: 0 4px 20px rgba(20, 27, 45, 0.08);
     z-index: 1000;
 }
+
 
 .logo-custom {
     height: 50px;
@@ -43,7 +45,7 @@
     letter-spacing: 0.12em; 
     text-transform: uppercase;
     text-decoration: none;
-    color: var(--presto-navy);
+    color: var(--color-navy);
     display: inline-flex;
     align-items: center;
     transition: opacity 0.2s ease;
@@ -51,7 +53,7 @@
 
 .brand-title .letter-p {
     position: relative;
-    color: var(--presto-indigo);
+    color: var(--color-indigo);
     display: inline-block;
 }
 
@@ -62,7 +64,7 @@
     left: 0;
     width: 24px;
     height: 3px;
-    background: linear-gradient(90deg, var(--presto-cyan), var(--presto-indigo));
+    background: linear-gradient(90deg, var(--color-cyan), var(--color-indigo));
     border-radius: 2px;
     transition: width 0.3s ease;
 }
@@ -71,12 +73,13 @@
     width: 100%;
 }
 
+
 /* PULSANTE LOGIN */
 .btn-nav-login {
     font-family: system-ui, -apple-system, sans-serif;
     font-weight: 600;
     font-size: 0.95rem;
-    color: var(--presto-navy);
+    color: var(--color-navy);
     text-decoration: none;
     padding: 8px 18px;
     border-radius: 8px;
@@ -85,63 +88,66 @@
 }
 
 .btn-nav-login:hover {
-    color: var(--presto-indigo);
+    color: var(--color-indigo);
     background-color: rgba(58, 50, 153, 0.08);
     border-color: rgba(58, 50, 153, 0.2);
 }
+
 
 /* PULSANTE REGISTRATI */
 .btn-nav-register {
     font-family: system-ui, -apple-system, sans-serif;
     font-weight: 600;
     font-size: 0.95rem;
-    color: var(--presto-white);
+    color: var(--color-white);
     text-decoration: none;
     padding: 9px 22px;
     border-radius: 8px;
-    background: linear-gradient(135deg, var(--presto-indigo) 0%, var(--presto-blue) 100%);
+    background: linear-gradient(135deg, var(--color-indigo) 0%, var(--color-blue) 100%);
     box-shadow: 0 4px 12px rgba(58, 50, 153, 0.28);
     transition: all 0.25s ease;
 }
 
 .btn-nav-register:hover {
-    color: var(--presto-white);
+    color: var(--color-white);
     transform: translateY(-2px);
     box-shadow: 0 6px 16px rgba(37, 99, 235, 0.4);
     filter: brightness(1.06);
 }
 
+
 /* LINK UTENTE LOGGATO */
-.presto-user-link {
+.user-link-custom {
     font-weight: 600;
-    color: var(--presto-navy) !important;
+    color: var(--color-navy) !important;
     padding: 8px 14px;
     border-radius: 8px;
     transition: background-color 0.2s ease;
 }
 
-.presto-user-link:hover {
+.user-link-custom:hover {
     background-color: rgba(58, 50, 153, 0.08);
-    color: var(--presto-indigo) !important;
+    color: var(--color-indigo) !important;
 }
 
-.presto-dropdown {
+.dropdown-c {
     border: 1px solid rgba(58, 50, 153, 0.12);
     border-radius: 12px;
     box-shadow: 0 10px 25px rgba(20, 27, 45, 0.12);
     padding: 8px;
 }
 
-.presto-dropdown .dropdown-item {
+.dropdown-c .dropdown-item {
     border-radius: 6px;
     font-weight: 500;
     padding: 8px 14px;
 }
 
-.presto-dropdown .dropdown-item:hover {
-    background-color: var(--presto-nav-bg);
-    color: var(--presto-indigo);
+.dropdown-c .dropdown-item:hover {
+    background-color: var(--color-nav-bg);
+    color: var(--color-indigo);
 }
+
 
 /* WELCOME */
 .c-custom{
@@ -149,11 +155,9 @@
     background-size: cover;
     background-position: center;
     min-height: 150vh;
-    width: 100vw;
+    width: 100%;
 }
-.logo-custom{
-    height: 55px;
-}
+
 .img-custom {
     height: 650px;       
     width: auto;         
@@ -161,8 +165,6 @@
     margin-top: -60px;   
     margin-bottom: -200px;
 }
-
-
 
 .btn-custom {
     position: relative;
@@ -180,8 +182,8 @@
     letter-spacing: 0.04em;
     text-transform: uppercase;
     text-decoration: none !important;
-    color: var(--presto-white) !important;
-    background: linear-gradient(135deg, var(--presto-cyan) 0%, var(--presto-blue) 100%) !important;
+    color: var(--color-white) !important;
+    background: linear-gradient(135deg, var(--color-cyan) 0%, var(--color-blue) 100%) !important;
     border: 1.5px solid rgba(255, 255, 255, 0.45) !important;
     border-radius: 10px;
     box-shadow: 0 8px 22px rgba(0, 180, 216, 0.35), 
@@ -210,7 +212,7 @@
 
 .btn-custom:hover {
     transform: translateY(-4px) scale(1.03);
-    border-color: var(--presto-white) !important;
+    border-color: var(--color-white) !important;
     box-shadow: 0 16px 36px rgba(0, 180, 216, 0.55), 
     0 6px 16px rgba(20, 27, 45, 0.45) !important;
 }
@@ -229,7 +231,7 @@
     background-size: cover;
     background-position: center;
     min-height: 100vh;
-    width: 100vw;
+    width: 100%;
 }
 
 /* LOGIN */
@@ -238,8 +240,9 @@
     background-size: cover;
     background-position: center;
     min-height: 100vh;
-    width: 100vw;
+    width: 100%;
 }
+
 
 /* CREATE */
 .div2-custom{
@@ -247,13 +250,14 @@
     background-size: cover;
     background-position: center;
     min-height: 140vh;
-    width: 100vw;
+    width: 100%;
 }
 .form-custom{
     padding: 25px;
     border: solid 1px black;
     border-radius: 25px;
 }
+
 
 /* CARD e CAROUSEL */
 .card-custom {
@@ -262,7 +266,7 @@
     border: none;
     border-radius: 14px;
     overflow: hidden;
-    background-color: var(--presto-nav-bg);
+    background-color: var(--color-nav-bg);
     box-shadow: 0 10px 24px rgba(20, 27, 45, 0.35);
     transition: transform 0.3s ease;
 }
@@ -271,12 +275,12 @@
     transform: translateY(-4px);
 }
 
-.presto-control-prev,
-.presto-control-next {
+.btn-prev,
+.btn-next {
     width: 8%;
 }
 
-.presto-carousel-arrow {
+.carousel-arrow {
     background-color: rgba(20, 27, 45, 0.75);
     border: 1px solid rgba(255, 255, 255, 0.35);
     border-radius: 50%;
@@ -285,11 +289,23 @@
     transition: background-color 0.25s ease, transform 0.2s ease;
 }
 
-.presto-control-prev:hover .presto-carousel-arrow,
-.presto-control-next:hover .presto-carousel-arrow {
-    background-color: var(--presto-cyan);
+.btn-prev:hover .carousel-arrow,
+.btn-next:hover .carousel-arrow {
+    background-color: var(--color-cyan);
     transform: scale(1.1);
 }
+
+/* SHOW */
+.card-show-custom {
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 28px;
+    border-radius: 18px;
+    border: 1px solid rgba(58, 50, 153, 0.15);
+    box-shadow: 0 12px 30px rgba(20, 27, 45, 0.12);
+}
+
 
 /* INDEX */
 .index-custom{
@@ -313,8 +329,10 @@
     padding-bottom: 60px;
 }
 
+
+
 @media (max-width: 576px) {
-    .presto-navbar {
+    .navbar-custom {
         padding: 0 14px;
     }
     .brand-title {

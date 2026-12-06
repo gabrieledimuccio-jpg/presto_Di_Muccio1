@@ -16,5 +16,16 @@ Route::get('/article/show/{article}', [ArticleController::class, 'show'])->name(
 // ROUTE CATEGORIE
 Route::get('/category/{category}', [ArticleController::class, 'byCategory'])->name('byCategory');
 
+
 // ROUTE INDEX REVISORI
-Route::get('/revisor/index', [RevisorController::class, 'index'])->name('revisor.index');
+Route::get('/revisor/index', [RevisorController::class, 'index'])->middleware('isRevisor')->name('revisor.index');
+
+// ROUTE RICHIESTA PER DIVENTARE REVISORI
+Route::get('/revisor/request', [RevisorController::class, 'becomeRevisor'])->middleware('auth')->name('become.revisor');
+Route::get('/make/revisor/{user}', [RevisorController::class, 'makeRevisor'])->name('make.revisor');
+
+// ROUTE ACCETTAZIONE ARTICOLO
+Route::patch('/accept/{article}', [RevisorController::class, 'accept'])->name('accept');
+
+// ROUTE NEGAZIONE ARTICOLO
+Route::patch('/reject/{article}', [RevisorController::class, 'reject'])->name('reject');
