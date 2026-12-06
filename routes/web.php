@@ -16,7 +16,6 @@ Route::get('/article/show/{article}', [ArticleController::class, 'show'])->name(
 // ROUTE CATEGORIE
 Route::get('/category/{category}', [ArticleController::class, 'byCategory'])->name('byCategory');
 
-
 // ROUTE INDEX REVISORI
 Route::get('/revisor/index', [RevisorController::class, 'index'])->middleware('isRevisor')->name('revisor.index');
 
