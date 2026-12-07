@@ -28,3 +28,6 @@ Route::patch('/accept/{article}', [RevisorController::class, 'accept'])->name('a
 
 // ROUTE NEGAZIONE ARTICOLO
 Route::patch('/reject/{article}', [RevisorController::class, 'reject'])->name('reject');
+
+// ROUTE RICWRCA ARTICOLO
+Route::get('/search/article', [PublicController::class, 'searchArticles'])->name('article.search');

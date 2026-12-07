@@ -13,7 +13,8 @@
         <a href="#" class="btn-nav-login dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">
           Categorie
         </a>
-
+        
+        
         <ul class="dropdown-menu dropdown-c">
           @foreach ($categories as $category)
           <li>
@@ -26,14 +27,14 @@
           @endif
           @endforeach
         </ul>
-
+        
       </div>
     </div>
     
     <a href="{{ route('homepage') }}" class="brand-title font-family">
       <span class="letter-p">P</span>RESTO
     </a>
-
+    
     
     @auth
     <div class="d-flex align-items-center gap-3">
@@ -69,6 +70,14 @@
       
     </div>
     @else
+    <form action="{{ route('article.search') }}" method="GET" role="search" class="d-flex ms-auto">
+      <div class="input-group">
+        <input type="search" name="query" class="form-control" placeholder="Search" aria-label="search">
+        <button type="submit" class="input-group-text btn btn-outline-success" id="basic-addon2">
+          Search
+        </button>
+      </div>
+    </form>
     <div class="d-flex align-items-center gap-2">
       <a href="{{ route('login') }}" class="btn-nav-login">Login</a> 
       <a href="{{ route('register') }}" class="btn-nav-register">Registrati</a> 
