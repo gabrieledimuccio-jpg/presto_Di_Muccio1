@@ -1,5 +1,5 @@
 <div class="d-flex justify-content-center">
-    <form style="width: 37rem;" class="form-custom mb-4" wire:submit="store">
+    <form style="width: 37rem;" class="form-custom mb-4" wire:submit="save">
 
         <div data-mdb-input-init class="form-outline mb-4">
             <label class="form-label" for="title">Titolo:</label>

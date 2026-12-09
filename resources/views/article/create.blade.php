@@ -2,7 +2,7 @@
     <div class="container-fluid div2-custom">
         <div class="row justify-content-center">
             <div class="col-12 text-center">
-                <h1 class="display-4 pt-5">
+                <h1 class="display-4 pt-2">
                     Crea il tuo articolo
                 </h1>
             </div>

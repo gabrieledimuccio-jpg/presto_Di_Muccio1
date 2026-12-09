@@ -79,7 +79,7 @@
       </div>
     </form>
     <div class="d-flex align-items-center gap-2">
-      <a href="{{ route('login') }}" class="btn-nav-login">Login</a> 
+      <a href="{{ route('login') }}" class="btn-nav-login ms-2">Login</a> 
       <a href="{{ route('register') }}" class="btn-nav-register">Registrati</a> 
     </div>
     @endauth

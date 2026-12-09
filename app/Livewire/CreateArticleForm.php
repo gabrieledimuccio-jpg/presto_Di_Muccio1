@@ -19,31 +19,27 @@ public $price;
 public $category;
 public $article;
 
-public function store(){
-$cleanPrice = str_replace('.', '', $this->price);
-$cleanPrice = str_replace(',', '.', $cleanPrice);
-Article::create([
-'title'          => $this->title,
-'description'    => $this->description,
-'price'          => $this->price,
-'category_id'    => $this->category,
-'user_id'        => Auth::id(),
-]);
 
-$this->reset();
-session()->flash('success', 'Il tuo articolo è stato pubblicato online');
-}
+// HO DECISO DI LASCIARE LA SAVE. 
+// L'errore è scattato perché non mi sono accorto dell'incongruenza presente nella vostra documentazione. 
+// Riguardando gli screenshots che avete allegato nel file, ho notato che: prima avete creato una `public funtion save()`,
+//  ma poi l'avete richiamata nel wire:submit come store. Adesso dovrebbe funzionare tutto correttamente.
 
 public function save()
 {
 $this->validate();
-$this->article = Article::create([
+$cleanPrice = str_replace('.', '', $this->price);
+$cleanPrice = str_replace(',', '.', $cleanPrice);
+
+Article::create([
 'title'       => $this->title,
 'description' => $this->description,
-'price'       => $this->price,
-'category_id' => $this->category_id,
-'user_id'     => Auth::id
+'price'       => $cleanPrice,
+'category_id' => $this->category,
+'user_id'     => Auth::id(),
 ]);
+$this->reset();
+session()->flash('success', 'Il tuo articolo è stato pubblicato online');
 }
 
 public function render()
