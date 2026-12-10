@@ -73,6 +73,36 @@
     width: 100%;
 }
 
+/* BUTTON RICERCA ANNUNCIO */
+.search-dropdown-custom{
+    width: 300px;
+    background-color: var(--color-white);
+}
+
+.search-input-custom{
+    border: 1px solid rgba(58, 50, 153, 0.25);
+    font-size: 14px;
+}
+
+.search-input-custom:focus{
+    border-color: var(--color-indigo);   
+    box-shadow: 0 0 0 0.2rem rgba(58, 50, 153, 0.15);
+}
+
+.btn-search-custom{
+    background-color: var(--color-indigo);
+    color: var(--color-white);
+    border: none;
+    padding: 0 14px;
+    font-weight: 600;
+    font-size: 14px;
+    border-radius: 0 6px 6px 0;
+    transition: background-color 0.2s ease;
+}
+
+.btn-search-custom:hover {
+    background-color: var(--color-blue);
+}
 
 /* PULSANTE LOGIN */
 .btn-nav-login {

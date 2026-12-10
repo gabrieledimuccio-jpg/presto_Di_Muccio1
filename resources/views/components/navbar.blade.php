@@ -27,9 +27,27 @@
           @endif
           @endforeach
         </ul>
-        
       </div>
+      
+
+      <div class="dropdown">
+        <button class="btn-nav-login d-flex align-items-center justify-content-center" type="button" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false" aria-label="search">
+          <i class="fa-brands fa-sistrix"></i>
+        </button>
+        <div class="dropdown-menu dropdown-menu-end dropdown-c search-dropdown-custom p-2">
+          <form action="{{ route('article.search') }}" method="GET" role="search" class="d-flex w-100 ms-auto">
+            <div class="input-group">
+              <input type="search" name="query" class="form-control" placeholder="Search" aria-label="search">
+              <button type="submit" class="btn-search-custom" id="basic-addon2">
+                Search
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+      
     </div>
+    
     
     <a href="{{ route('homepage') }}" class="brand-title font-family">
       <span class="letter-p">P</span>RESTO
@@ -70,14 +88,6 @@
       
     </div>
     @else
-    <form action="{{ route('article.search') }}" method="GET" role="search" class="d-flex ms-auto">
-      <div class="input-group">
-        <input type="search" name="query" class="form-control" placeholder="Search" aria-label="search">
-        <button type="submit" class="input-group-text btn btn-outline-success" id="basic-addon2">
-          Search
-        </button>
-      </div>
-    </form>
     <div class="d-flex align-items-center gap-2">
       <a href="{{ route('login') }}" class="btn-nav-login ms-2">Login</a> 
       <a href="{{ route('register') }}" class="btn-nav-register">Registrati</a> 
