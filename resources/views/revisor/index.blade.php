@@ -15,7 +15,7 @@
                     <div class="row justify-content-center">
                         @for ($i = 0; $i < 6; $i++)
                             <div class="col-6 col-md-4 mb-4 text-center">
-                                <img src="https://picsum.photos" alt="immagine segnaposto" class="img-fluid rounded shadow">
+                                <img src="https://picsum.photos/600" alt="immagine segnaposto" class="img-fluid rounded shadow">
                             </div>
                         @endfor
                     </div>
