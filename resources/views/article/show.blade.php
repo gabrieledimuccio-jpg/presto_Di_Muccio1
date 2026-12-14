@@ -3,7 +3,7 @@
         
         <div class="row justify-content-center text-center mb-4">
             <div class="col-12">
-                <h1 class="display-5 font-family fw-bold">Dettagli dell'articolo: {{ $article->title }}</h1>
+                <h1 class="display-5 font-family fw-bold">{{ __('ui.item details') }}: {{ $article->title }}</h1>
             </div>
         </div>
         
@@ -42,13 +42,13 @@
                 <div class="card-show-custom text-center">
                     <h2 class="fw-bold mb-3">{{ $article->title }}</h2>
                     <h4 class="fw-bold text-primary mb-4">
-                        Prezzo: {{ number_format($article->price, 2, ',', '.') }} €
+                        {{ __('ui.price') }}: {{ number_format($article->price, 2, ',', '.') }} €
                     </h4>
-                    <h5 class="fw-semibold">Descrizione:</h5>
+                    <h5 class="fw-semibold">{{ __('ui.description') }}:</h5>
                     <p class="mb-4">{{ $article->description }}</p>
                     
                     <a href="{{ route('article.index') }}" class="btn btn-outline-dark px-4">
-                        Torna agli annunci
+                        {{ __('ui.back to listings') }}
                     </a>
                 </div>
             </div>

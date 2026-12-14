@@ -46,14 +46,14 @@
                     </div>
                     @else
                     <h3 class="text-center text-white my-4">
-                        Non sono presenti annunci
+                        {{ __('ui.there are no ads') }}
                     </h3>
                     @endif
                 </div>
                 
                 @auth
                 <a href="{{ route('article.create') }}" class="btn-custom font-family mt-2">
-                    Pubblica il tuo annuncio
+                    {{ __('ui.post your ad') }}
                 </a>
                 @endauth
                 

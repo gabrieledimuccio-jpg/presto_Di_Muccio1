@@ -9,8 +9,8 @@
     <h5 class="card-title">{{ $article->title }}</h5>
     <h6 class="card-subtitle mb-3 text-muted">{{ number_format($article->price, 2, ',', '.') }} €</h6>
     <div class="d-flex justify-content-center gap-2">
-      <a href="{{ route('article.show', compact('article')) }}" class="btn btn-primary" data-mdb-ripple-init>Dettagli</a>
-      <a href="{{ route('byCategory', ['category' => $article->category]) }}" class="btn btn-outline-info" data-mdb-ripple-init>{{ $article->category->name }}</a>
+      <a href="{{ route('article.show', compact('article')) }}" class="btn btn-primary" data-mdb-ripple-init>{{ __('ui.details') }}</a>
+      <a href="{{ route('byCategory', ['category' => $article->category]) }}" class="btn btn-outline-info" data-mdb-ripple-init>{{ __('ui.' . $article->category->name) }}</a>
     </div>
   </div>
 </div>

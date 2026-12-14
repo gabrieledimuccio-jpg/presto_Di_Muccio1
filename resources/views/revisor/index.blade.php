@@ -4,7 +4,7 @@
         <div class="row justify-content-center">
             <div class="col-3">
                 <div class="rounded shadow bg-body-secondary">
-                    <h1 class="display-5 text-center mb-5 font-family">Revisor dashboard</h1>
+                    <h1 class="display-5 text-center mb-5 font-family">{{ __('ui.revisor dashboard') }}</h1>
                 </div>
             </div>
         </div>
@@ -25,7 +25,7 @@
                     <div class="card-show-custom d-flex flex-column justify-content-between h-100">
                         <div>
                             <h1 class="fw-bold">{{ $article_to_check->title }}</h1>
-                            <h4 class="text-muted">Autore: {{ $article_to_check->user->name }}</h4>
+                            <h4 class="text-muted">{{ __('ui.author') }}: {{ $article_to_check->user->name }}</h4>
                             <h5 class="fst-italic text-primary mb-3"># {{ $article_to_check->category->name }}</h5>
                             <p class="revisor-desc">{{ $article_to_check->description }}</p>
                         </div>
@@ -34,13 +34,13 @@
                             <form action="{{ route('accept', ['article' => $article_to_check]) }}" method="POST">
                                 @csrf
                                 @method('PATCH')
-                                <button class="btn btn-danger py-2 px-5 fw-bold">Accetta</button>
+                                <button class="btn btn-danger py-2 px-5 fw-bold">{{ __('ui.accept') }}</button>
                             </form>
                             
                             <form action="{{ route('reject', ['article' => $article_to_check]) }}" method="POST">
                                 @csrf
                                 @method('PATCH')
-                                <button class="btn btn-danger py-2 px-5 fw-bold">Rifiuta</button>
+                                <button class="btn btn-danger py-2 px-5 fw-bold">{{ __('ui.reject') }}</button>
                             </form>
                         </div>
 

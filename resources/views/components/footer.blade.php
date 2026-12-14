@@ -5,7 +5,7 @@
     <div class="row">
       <!--Grid column-->
       <div class="col-lg-6 col-md-12 mb-4 mb-md-0">
-        <h5 class="text-uppercase">Footer text</h5>
+        <h5 class="text-uppercase">{{ __('ui.footer text') }}</h5>
         
         <p>
           Lorem ipsum dolor sit amet consectetur, adipisicing elit. Iste atque ea quis
@@ -18,7 +18,7 @@
       
       <!--Grid column-->
       <div class="col-md-5 col-lg-5 col-xl-6 mx-auto mb-md-0 mb-4">
-        <h6 class="text-uppercase fw-bold mb-4">Contact</h6>
+        <h6 class="text-uppercase fw-bold mb-4">{{ __('ui.contact') }}</h6>
         <!-- Links -->
         <div class="col-12 d-flex justify-content-around">
           <div class="col-5">
@@ -38,9 +38,9 @@
       <hr class="w-75 mx-auto">
 
       <div class="col-md-5 offset-md-1 mb-3 mt-3 text-center mx-auto">
-        <h6>Lavora con noi</h6>
+        <h6>{{ __('ui.work with us') }}</h6>
         <p>
-          <a href="{{ route('become.revisor') }}" class="text-reset">diventa revisore</a>
+          <a href="{{ route('become.revisor') }}" class="text-reset">{{ __('ui.become revisor') }}</a>
         </p>
       </div>
 

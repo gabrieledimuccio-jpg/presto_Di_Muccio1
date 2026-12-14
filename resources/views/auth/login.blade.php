@@ -3,7 +3,7 @@
         <div class="row justify-content-center">
             <div class="col-12 text-center">
                 <h1 class="display-5 pt-4 mb-3 font-family">
-                    ACCEDI
+                    {{ __('ui.login') }}
                 </h1>
             </div>
         </div>
@@ -13,13 +13,13 @@
                     @csrf
                     <!-- Email input -->
                     <div data-mdb-input-init class="form-outline mb-4 d-flex flex-column align-items-center">
-                        <label class="form-label" for="email">Email address</label>
+                        <label class="form-label" for="email">{{ __('ui.email') }}</label>
                         <input type="email" name="email" id="email" class="form-control w-75" />
                     </div>
                     
                     <!-- Password input -->
                     <div data-mdb-input-init class="form-outline mb-4 d-flex flex-column align-items-center">
-                        <label class="form-label" for="password">Password</label>
+                        <label class="form-label" for="password">{{ __('ui.password') }}</label>
                         <input type="password" name="password" id="password" class="form-control w-75" />
                     </div>
                     
@@ -29,19 +29,19 @@
                             
                             <div class="col">
                                 <!-- Simple link -->
-                                <a href="#!">Hai dimenticato la password?</a>
+                                <a href="#!">{{ __('ui.forget the password') }}?</a>
                             </div>
                         </div>
                         
                     </div>
                     
                     <!-- Submit button -->
-                    <button data-mdb-ripple-init type="submit" class="btn btn-primary btn-block mb-4">Accedi</button>
+                    <button data-mdb-ripple-init type="submit" class="btn btn-primary btn-block mb-4">{{ __('ui.login') }}</button>
                     
                     <!-- Register buttons -->
                     <div class="text-center">
-                        <p>Non sei un membro? <a href="#!">Registrati</a></p>
-                        <p>oppure registrati con:</p>
+                        <p>{{ __('ui.are you not a member') }}?<a href="#!"> {{ __('ui.register') }}</a></p>
+                        <p>{{ __('ui.or register with') }}:</p>
                         <button  data-mdb-ripple-init type="button" class="btn btn-secondary btn-floating mx-1">
                             <i class="fab fa-facebook-f"></i>
                         </button>
