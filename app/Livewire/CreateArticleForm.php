@@ -10,11 +10,14 @@ use Livewire\WithFileUploads;
 
 class CreateArticleForm extends Component
 {
-    #[Validate('required|min:5', message: 'Il titolo è obbligatorio')]
+    #[Validate('required', message: 'Il titolo è obbligatorio')]
+    #[Validate('min:5', message: 'Il titolo deve essere di almeno 5 caratteri')]
     public $title;
-    #[Validate('required|min:10', message: 'La descrizione è obbligatoria')]
+    #[Validate('required', message: 'La descrizione è obbligatoria')]
+    #[Validate('min:10', message: 'La descrizione deve essere di almeno 10 caratteri')]
     public $description;
-    #[Validate('required|numeric', message: 'Il prezzo è obbligatorio')]
+    #[Validate('required', message: 'Il prezzo è obbligatorio')]
+    #[Validate('numeric', message: 'Il prezzo deve essere un numero')]
     public $price;
     #[Validate('required', message: 'La categoria è obbligatoria')]
     public $category;
@@ -28,10 +31,15 @@ class CreateArticleForm extends Component
     public function updatedTemporaryImages()
     {
         if (
-            $this->validate([
-                'temporary_images.*' => 'image|max:1024',
-                'temporary_images' => 'max:6',
-            ])
+            $this->validate(
+                [
+                    'temporary_images.*' => 'image|max:1024',
+                    'temporary_images' => 'max:6',
+                ],
+                [
+                    'temporary_images.max' => 'Puoi caricare massimo 6 immagini',
+                ],
+            )
         ) {
             foreach ($this->temporary_images as $image) {
                 $this->images[] = $image;
