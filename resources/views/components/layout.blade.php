@@ -9,7 +9,7 @@
 <body>
     <x-navbar />
 
-    <div class="min-vh-100">
+    <div class="flex-grow-1 d-flex flex-column">
         {{ $slot }}
     </div>
 

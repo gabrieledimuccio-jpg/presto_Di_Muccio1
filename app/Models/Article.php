@@ -2,8 +2,10 @@
 
 namespace App\Models;
 
+use App\Models\Image;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Laravel\Scout\Searchable;
 
 class Article extends Model
@@ -52,5 +54,9 @@ public function toSearchableArray()
         'description' =>$this->description,
         'category'    =>$this->category,
     ];
+}
+
+public function images() : HasMany {
+    return $this->hasMany(Image::class);
 }
 }

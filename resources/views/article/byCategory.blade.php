@@ -3,8 +3,8 @@
         <div class="row py-5 justify-content-center align-items-center text-center">
             <div class="col-12 pt-2">
                 <h1 class="display-4">
-                    Articoli della categoria: 
-                    <span class="fst-italic fw-bold">{{ $category->name }}</span>
+                    {{ __('ui.articles in the category') }}: 
+                    <span class="fst-italic fw-bold">{{ __('ui.' . $category->name) }}</span>
                 </h1>
             </div>
         </div>
@@ -15,10 +15,10 @@
             </div>
             @empty
             <div class="col-12 text-center">
-                <h3>Non sono presenti annunci relativi a questa categoria</h3>
+                <h3>{{ __('ui.i did not present an announcement regarding this category') }}</h3>
                 @auth
                 <a href="{{ route('article.create') }}" class="btn-custom font-family mt-2">
-                    Pubblica il tuo annuncio
+                    {{ __('ui.post your ad') }}
                 </a>
                 @endauth
             </div>

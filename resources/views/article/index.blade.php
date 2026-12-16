@@ -3,7 +3,7 @@
         
         <div class="row justify-content-center text-center">
             <div class="col-12">
-                <h1 class="display-5 mb-5 font-family">Annunci</h1>
+                <h1 class="display-5 mb-5 font-family">{{ __('ui.allArticles') }}</h1>
             </div>
         </div>
 
@@ -15,7 +15,7 @@
             @empty
                 <div class="col-12">
                     <h3 class="text-center">
-                        Non sono presenti annunci
+                        {{ __('ui.there are no ads') }}
                     </h3>
                 </div>
             @endforelse

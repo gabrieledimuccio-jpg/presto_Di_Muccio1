@@ -73,6 +73,13 @@
     width: 100%;
 }
 
+/* FOOTER */
+.footer-custom {
+    background-color: var(--color-navy);
+    border-top: 3px solid var(--color-indigo);
+}
+
+
 /* BUTTON RICERCA ANNUNCIO */
 .search-dropdown-custom{
     width: 300px;
@@ -186,6 +193,7 @@
     background-position: center;
     min-height: 150vh;
     width: 100%;
+    flex-grow: 1;
 }
 
 .img-custom {
@@ -262,6 +270,7 @@
     background-position: center;
     min-height: 100vh;
     width: 100%;
+    flex-grow: 1;
 }
 
 /* LOGIN */
@@ -271,6 +280,7 @@
     background-position: center;
     min-height: 100vh;
     width: 100%;
+    flex-grow: 1;
 }
 
 
@@ -279,13 +289,22 @@
     background-image: url(/public/media/ikhlas-f8j9du8HWdQ-unsplash.jpg);
     background-size: cover;
     background-position: center;
-    min-height: 140vh;
+    min-height: 100vh;
     width: 100%;
+    flex-grow: 1;
 }
 .form-custom{
     padding: 25px;
     border: solid 1px black;
     border-radius: 25px;
+}
+
+.img-preview{
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    height: 120px;
+    width: 120px;
 }
 
 
@@ -346,6 +365,7 @@
     min-height: 100vh;
     width: 100%;
     padding-bottom: 60px;
+    flex-grow: 1;
 }
 
 /* INDEX REVISORI */
@@ -357,6 +377,7 @@
     min-height: 100vh;
     width: 100%;
     padding-bottom: 60px;
+    flex-grow: 1;
 }
 
 

@@ -37,7 +37,7 @@
                         
                         
                         <div data-mdb-input-init class="form-outline d-flex flex-column align-items-center mb-3">
-                            <label class="form-label" for="password">Password</label>
+                            <label class="form-label" for="password">{{ __('ui.password') }}</label>
                             <input type="password" id="password" name="password" class="form-control w-75" />
                         </div>
                         

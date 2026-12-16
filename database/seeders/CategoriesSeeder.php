@@ -14,7 +14,7 @@ class CategoriesSeeder extends Seeder
 public $categories = [
         'Motori',
         'Viaggi',
-       ' Musica',
+        'Musica',
         'Sport',
         'Libri',
         'Salute',

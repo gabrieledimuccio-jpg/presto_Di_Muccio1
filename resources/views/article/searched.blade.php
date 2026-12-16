@@ -2,7 +2,7 @@
     <div class="container-fluid index-custom">
         <div class="row py-5 justify-content-center align-items-center text-center">
             <div class="col-12">
-                <h1 class="display-1">Risultati per la ricerca "<span class="fst-italic">{{ $query }}</span>"</h1>
+                <h1 class="display-1">{{ __('ui.search results') }} "<span class="fst-italic">{{ $query }}</span>"</h1>
             </div>
         </div>
         <div class="row h-100 justify-content-center align-items-center py-5">
@@ -13,7 +13,7 @@
             @empty
             <div class="col-12">
                 <h3 class="text-center">
-                    Nessun annuncio corrisponde alla tua ricerca
+                    {{ __('ui.no listings match your search') }}
                 </h3>
             </div>
             @endforelse

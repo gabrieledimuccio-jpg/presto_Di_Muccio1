@@ -1,59 +1,28 @@
-<footer class="bg-body-tertiary text-center text-lg-start">
-  <!-- Grid container -->
-  <div class="container p-2">
-    <!--Grid row-->
-    <div class="row">
-      <!--Grid column-->
-      <div class="col-lg-6 col-md-12 mb-4 mb-md-0">
-        <h5 class="text-uppercase">{{ __('ui.footer text') }}</h5>
-        
-        <p>
-          Lorem ipsum dolor sit amet consectetur, adipisicing elit. Iste atque ea quis
-          molestias. Fugiat pariatur maxime quis culpa corporis vitae repudiandae aliquam
-          voluptatem veniam, est atque cumque eum delectus sint!
-        </p>
-      </div>
-      <!--Grid column-->
-      
-      
-      <!--Grid column-->
-      <div class="col-md-5 col-lg-5 col-xl-6 mx-auto mb-md-0 mb-4">
-        <h6 class="text-uppercase fw-bold mb-4">{{ __('ui.contact') }}</h6>
-        <!-- Links -->
-        <div class="col-12 d-flex justify-content-around">
-          <div class="col-5">
-            <p><i class="fas fa-home me-3"></i> New York, NY 10012, US</p>
-            <p>
-              <i class="fas fa-envelope me-3"></i>
-              info@example.com
-            </p>
-          </div>
-          <div class="col-5">
-            <p><i class="fas fa-phone me-3"></i> + 01 234 567 88</p>
-            <p><i class="fas fa-print me-3"></i> + 01 234 567 89</p>
-          </div>
+<footer class="footer-custom text-white pt-5 pb-2 mt-auto">
+    <div class="container text-center text-md-start">
+        <div class="row g-4 justify-content-between align-items-center">
+            <div class="col-12 col-md-5">
+                <h4 class="font-family fw-bold mb-2">
+                    <span class="text-info">P</span>RESTO
+                </h4>
+                <p class="text-white-50 mb-0">
+                    {{ __('ui.footer text') }}
+                </p>
+            </div>
+            <div class="col-12 col-md-4 text-center">
+                <h6 class="text-uppercase fw-bold mb-2">{{ __('ui.work with us') }}</h6>
+                <a href="{{ route('become.revisor') }}" class="btn btn-outline-light btn-sm px-4 py-2 rounded-pill">
+                    {{ __('ui.become revisor') }}
+                </a>
+            </div>
+            <div class="col-12 col-md-3 text-center text-md-end">
+                <h6 class="text-uppercase fw-bold mb-2">{{ __('ui.contact') }}</h6>
+                <p class="text-white-50 small mb-0">info@presto-ecommerce.it</p>
+            </div>
         </div>
-      </div>
-      
-      <hr class="w-75 mx-auto">
-
-      <div class="col-md-5 offset-md-1 mb-3 mt-3 text-center mx-auto">
-        <h6>{{ __('ui.work with us') }}</h6>
-        <p>
-          <a href="{{ route('become.revisor') }}" class="text-reset">{{ __('ui.become revisor') }}</a>
-        </p>
-      </div>
-
-      <!--Grid column-->
+        <hr class="my-2 border-secondary">
+        <div class="text-center text-white-50 small">
+            © 2026 PRESTO
+        </div>
     </div>
-    <!--Grid row-->
-  </div>
-  <!-- Grid container -->
-  
-  <!-- Copyright -->
-  <div class="text-center p-1" style="background-color: rgba(0, 0, 0, 0.05);">
-    © 2020 Copyright:
-    <a class="text-body" href="https://mdbootstrap.com/">MDBootstrap.com</a>
-  </div>
-  <!-- Copyright -->
 </footer>
