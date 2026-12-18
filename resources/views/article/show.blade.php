@@ -23,7 +23,7 @@
                     <div class="carousel-inner w-100">
                         @foreach ($article->images as $key => $image)
                         <div class="carousel-item @if ($loop->first) active @endif">
-                            <img src="{{ Storage::url($image->path) }}" class="d-block w-100"
+                            <img src="{{ $image->getUrl(300, 300) }}" class="d-block w-100"
                             style="height: 450px; object-fit: contain;"
                             alt="Immagine {{ $key + 1 }} dell'articolo {{ $article->title }}">
                         </div>

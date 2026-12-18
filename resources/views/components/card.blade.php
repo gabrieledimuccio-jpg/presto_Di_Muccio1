@@ -1,6 +1,6 @@
 <div class="card card-custom w-100" style="max-width: 18rem;">
     <div class="bg-image hover-overlay" data-mdb-ripple-init data-mdb-ripple-color="light">
-        <img src="{{ $article->images->isNotEmpty() ? Storage::url($article->images->first()->path) : 'https://picsum.photos/600' }}"
+        <img src="{{ $article->images->isNotEmpty() ? $article->images->first()->getUrl(300, 300) : 'https://picsum.photos/200' }}"
             class="img-fluid rounded-top" alt="Immagine dell'articolo {{ $article->title }}" />
         <a href="#!">
             <div class="mask" style="background-color: rgba(251, 251, 251, 0.15);"></div>

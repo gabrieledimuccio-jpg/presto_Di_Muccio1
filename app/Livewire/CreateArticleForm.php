@@ -2,8 +2,10 @@
 
 namespace App\Livewire;
 
+use App\Jobs\ResizeImage;
 use App\Models\Article;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\File;
 use Livewire\Attributes\Validate;
 use Livewire\Component;
 use Livewire\WithFileUploads;
@@ -30,21 +32,24 @@ class CreateArticleForm extends Component
 
     public function updatedTemporaryImages()
     {
-        if (
-            $this->validate(
-                [
-                    'temporary_images.*' => 'image|max:1024',
-                    'temporary_images' => 'max:6',
-                ],
-                [
-                    'temporary_images.max' => 'Puoi caricare massimo 6 immagini',
-                ],
-            )
-        ) {
-            foreach ($this->temporary_images as $image) {
-                $this->images[] = $image;
-            }
+        $this->validate(
+            [
+                'temporary_images.*' => 'image|max:1024',
+                'temporary_images' => 'max:6',
+            ],
+            [
+                'temporary_images.max' => 'Puoi caricare massimo 6 immagini',
+            ],
+        );
+        if (count($this->images) + count($this->temporary_images) > 6) {
+            $this->addError('temporary_images', 'Puoi caricare al massimo 6 immagini in totale.');
+            $this->reset('temporary_images');
+            return;
         }
+        foreach ($this->temporary_images as $image) {
+            $this->images[] = $image;
+        }
+        $this->reset('temporary_images');
     }
 
     public function removeImage($key)
@@ -62,6 +67,10 @@ class CreateArticleForm extends Component
     public function save()
     {
         $this->validate();
+        if (count($this->images) > 6) {
+            $this->addError('temporary_images', 'Puoi caricare al massimo 6 immagini in totale.');
+            return;
+        }
         $cleanPrice = str_replace('.', '', $this->price);
         $cleanPrice = str_replace(',', '.', $cleanPrice);
 
@@ -75,8 +84,11 @@ class CreateArticleForm extends Component
 
         if (count($this->images) > 0) {
             foreach ($this->images as $image) {
-                $this->article->images()->create(['path' => $image->store('images', 'public')]);
+                $newFileName = "articles/{$this->article->id}";
+                $newImage = $this->article->images()->create(['path' => $image->store($newFileName, 'public')]);
+                dispatch(new ResizeImage($newImage->path, 300, 300));
             }
+            File::deleteDirectory(storage_path('/app/livewire-tmp'));
         }
 
         session()->flash('success', 'Il tuo articolo è stato pubblicato online');
